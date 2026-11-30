@@ -442,9 +442,16 @@ class MenuTriggerPattern {
       first: true
     })).on('ArrowUp', () => this.open({
       last: true
-    })).on('Escape', () => this.close({
-      refocus: true
-    }));
+    })).on('Escape', event => {
+      if (this.expanded()) {
+        event.preventDefault();
+        this.close({
+          refocus: true
+        });
+      }
+    }, {
+      preventDefault: false
+    });
   });
   constructor(inputs) {
     this.inputs = inputs;
