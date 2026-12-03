@@ -40,14 +40,14 @@ declare class AccordionPanel {
     private readonly _accordionContent;
     /** A global unique identifier for the panel. */
     readonly id: _angular_core.InputSignal<string>;
-    /** Whether the accordion panel is visible. True if the associated trigger is expanded. */
-    readonly visible: _angular_core.Signal<boolean>;
     /**
      * The pattern for the accordion trigger that controls this panel.
      * This is set by the trigger when it initializes.
      * There is no need for a panel pattern, as the trigger has all the necessary logic.
      */
-    _pattern?: AccordionTriggerPattern;
+    readonly _triggerPattern: _angular_core.WritableSignal<AccordionTriggerPattern | undefined>;
+    /** Whether the accordion panel is visible. True if the associated trigger is expanded. */
+    readonly visible: _angular_core.Signal<boolean>;
     constructor();
     /** Expands this item. */
     expand(): void;
