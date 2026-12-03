@@ -1,5 +1,5 @@
 import * as i0 from '@angular/core';
-import { Directive, inject, ElementRef, contentChild, input, computed, afterRenderEffect, InjectionToken, booleanAttribute, signal, afterNextRender, model, effect, untracked } from '@angular/core';
+import { Directive, inject, ElementRef, contentChild, input, signal, computed, afterRenderEffect, InjectionToken, booleanAttribute, afterNextRender, model, effect, untracked } from '@angular/core';
 import { DeferredContent, DeferredContentAware } from './_deferred-content-chunk.mjs';
 import { Directionality } from '@angular/cdk/bidi';
 import { reportViolations, SortedCollection } from './_violations-chunk.mjs';
@@ -56,10 +56,12 @@ class AccordionPanel {
   id = input(inject(_IdGenerator).getId('ng-accordion-panel-', true), ...(ngDevMode ? [{
     debugName: "id"
   }] : []));
-  visible = computed(() => this._pattern?.expanded() === true, ...(ngDevMode ? [{
+  _triggerPattern = signal(undefined, ...(ngDevMode ? [{
+    debugName: "_triggerPattern"
+  }] : []));
+  visible = computed(() => this._triggerPattern()?.expanded() === true, ...(ngDevMode ? [{
     debugName: "visible"
   }] : []));
-  _pattern;
   constructor() {
     afterRenderEffect({
       write: () => {
@@ -73,7 +75,7 @@ class AccordionPanel {
           if (!this._accordionContent()) {
             violations.push('ngAccordionPanel must have an ngAccordionContent to render.');
           }
-          if (!this._pattern) {
+          if (!this._triggerPattern()) {
             violations.push('ngAccordionPanel must have an ngAccordionTrigger to control it.');
           }
           reportViolations(violations, this.element);
@@ -82,13 +84,13 @@ class AccordionPanel {
     }
   }
   expand() {
-    this._pattern?.open();
+    this._triggerPattern()?.open();
   }
   collapse() {
-    this._pattern?.close();
+    this._triggerPattern()?.close();
   }
   toggle() {
-    this._pattern?.toggle();
+    this._triggerPattern()?.toggle();
   }
   static ɵfac = i0.ɵɵngDeclareFactory({
     minVersion: "12.0.0",
@@ -119,7 +121,7 @@ class AccordionPanel {
       },
       properties: {
         "attr.id": "id()",
-        "attr.aria-labelledby": "_pattern?.id()",
+        "attr.aria-labelledby": "_triggerPattern()?.id()",
         "attr.inert": "!visible() ? true : null"
       }
     },
@@ -155,7 +157,7 @@ i0.ɵɵngDeclareClassMetadata({
       host: {
         'role': 'region',
         '[attr.id]': 'id()',
-        '[attr.aria-labelledby]': '_pattern?.id()',
+        '[attr.aria-labelledby]': '_triggerPattern()?.id()',
         '[attr.inert]': '!visible() ? true : null'
       }
     }]
@@ -383,11 +385,11 @@ class AccordionTrigger {
     effect(onCleanup => {
       const panel = this.panel();
       untracked(() => {
-        panel._pattern = this._pattern;
+        panel._triggerPattern.set(this._pattern);
         this._accordionGroup._collection.register(this);
       });
       onCleanup(() => {
-        panel._pattern = undefined;
+        panel._triggerPattern.set(undefined);
         this._accordionGroup._collection.unregister(this);
       });
     });
@@ -401,7 +403,7 @@ class AccordionTrigger {
           if (this.panel() && this.panel().element.contains(this.element)) {
             violations.push('ngAccordionTrigger must not be nested inside its controlled ngAccordionPanel, otherwise it will become unreachable when collapsed.');
           }
-          if (this.panel() && this.panel()._pattern !== this._pattern) {
+          if (this.panel() && this.panel()._triggerPattern() !== this._pattern) {
             violations.push('ngAccordionPanel is already controlled by another ngAccordionTrigger.');
           }
           reportViolations(violations, this.element);
