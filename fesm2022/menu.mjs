@@ -182,9 +182,12 @@ class MenuItem {
   value = input(undefined, ...(ngDevMode ? [{
     debugName: "value"
   }] : []));
-  disabled = input(false, ...(ngDevMode ? [{
-    debugName: "disabled"
-  }] : []));
+  disabled = input(false, {
+    ...(ngDevMode ? {
+      debugName: "disabled"
+    } : {}),
+    transform: booleanAttribute
+  });
   searchTerm = model('', ...(ngDevMode ? [{
     debugName: "searchTerm"
   }] : []));
@@ -317,6 +320,7 @@ class MenuItem {
         "attr.aria-haspopup": "hasPopup()",
         "attr.aria-expanded": "expanded()",
         "attr.aria-disabled": "_pattern.disabled()",
+        "attr.disabled": "parent?.softDisabled() === false && _pattern.disabled() ? true : null",
         "attr.aria-controls": "_pattern.submenu()?.id()"
       }
     },
@@ -342,6 +346,7 @@ i0.ɵɵngDeclareClassMetadata({
         '[attr.aria-haspopup]': 'hasPopup()',
         '[attr.aria-expanded]': 'expanded()',
         '[attr.aria-disabled]': '_pattern.disabled()',
+        '[attr.disabled]': 'parent?.softDisabled() === false && _pattern.disabled() ? true : null',
         '[attr.aria-controls]': '_pattern.submenu()?.id()'
       }
     }]
