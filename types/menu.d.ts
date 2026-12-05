@@ -96,7 +96,7 @@ declare class MenuItem<V> implements OnInit, OnDestroy {
     /** The value of the menu item. */
     readonly value: _angular_core.InputSignal<V | undefined>;
     /** Whether the menu item is disabled. */
-    readonly disabled: _angular_core.InputSignal<boolean>;
+    readonly disabled: _angular_core.InputSignalWithTransform<boolean, unknown>;
     /** The search term associated with the menu item. */
     readonly searchTerm: _angular_core.ModelSignal<string>;
     /** The role of the menu item. */
