@@ -728,6 +728,11 @@ class GridCell {
     outputs: {
       selected: "selectedChange"
     },
+    host: {
+      attributes: {
+        "ngGridCell": ""
+      }
+    },
     providers: [{
       provide: GRID_CELL,
       useExisting: GridCell
@@ -756,7 +761,10 @@ i0.ɵɵngDeclareClassMetadata({
       providers: [{
         provide: GRID_CELL,
         useExisting: GridCell
-      }]
+      }],
+      host: {
+        'ngGridCell': ''
+      }
     }]
   }],
   ctorParameters: () => [],
