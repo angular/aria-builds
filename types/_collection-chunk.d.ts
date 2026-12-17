@@ -17,7 +17,7 @@ declare function sortDirectives(a: HasElement, b: HasElement): -1 | 1;
  */
 declare class SortedCollection<T extends HasElement> {
     private readonly _items;
-    private readonly _sortedItems;
+    private readonly _version;
     private _observer?;
     readonly orderedItems: Signal<T[]>;
     register(item: T): void;
