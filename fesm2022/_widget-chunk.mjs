@@ -757,9 +757,10 @@ class GridPattern {
     this.gridBehavior.setDefaultState();
   }
   resetStateEffect() {
+    const maybeDeletion = this._maybeDeletion();
     const hasReset = this.gridBehavior.resetState();
     if (hasReset) {
-      if (this._maybeDeletion()) {
+      if (maybeDeletion) {
         this._deletion.set(true);
       } else {
         this._stateStale.set(true);
